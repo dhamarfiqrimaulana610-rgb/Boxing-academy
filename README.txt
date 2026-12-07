@@ -1,14 +1,20 @@
-BOXING ACADEMY — PWA
+BOXING ACADEMY 2.0 — PWA
 
-Isi:
-- index.html: aplikasi
-- manifest.webmanifest: metadata pemasangan
-- sw.js: cache offline
-- icon.svg: ikon aplikasi
+Fitur:
+- Virtual Coach Rex dengan avatar animasi bergaya 3D (ilustrasi SVG/CSS).
+- Instruksi suara Bahasa Indonesia menggunakan fitur text-to-speech browser.
+- Mode stance, guard, footwork, dan shadow boxing ringan tanpa kontak.
+- Program latihan 4 minggu, timer, progres, dan catatan lokal.
 
-PENTING:
-Paket ini bukan APK. Agar dapat dipasang sebagai aplikasi PWA, unggah seluruh isi folder ini ke hosting yang mendukung HTTPS (misalnya GitHub Pages atau Netlify), buka alamatnya di Chrome Android, lalu pilih menu ⋮ > Tambahkan ke layar utama / Instal aplikasi.
+Pembaruan:
+1. Unggah ulang index.html, manifest.webmanifest, sw.js, dan icon.svg ke repository GitHub yang sama.
+2. Pilih Replace jika diminta.
+3. Commit changes.
+4. Tunggu GitHub Pages menerbitkan versi terbaru.
+5. Buka situs lagi. Jika masih menampilkan versi lama, tutup tab, lalu buka ulang atau bersihkan cache situs.
 
-Setelah berhasil dimuat sekali, materi dan fitur utama dapat digunakan offline. Catatan dan progres tersimpan di penyimpanan browser perangkat tersebut.
-
-Untuk membuat APK native, proyek ini masih perlu dibungkus dan dikompilasi menggunakan Android SDK/Gradle.
+Catatan:
+- Ini PWA, bukan APK native.
+- Avatar adalah animasi 2D bergaya 3D, bukan model 3D interaktif atau AI yang menganalisis gerakan pengguna.
+- Suara memakai text-to-speech bawaan browser/perangkat; ketersediaan suara Bahasa Indonesia bergantung pada perangkat.
+- Materi difokuskan pada kebugaran dan latihan tanpa kontak. Jangan melakukan sparring tanpa pelatih kompeten dan pengawasan yang sesuai.

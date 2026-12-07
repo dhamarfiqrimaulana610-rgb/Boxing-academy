@@ -3,81 +3,163 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101820">
+<meta name="theme-color" content="#0c131b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
-<title>Boxing Academy</title>
+<title>Boxing Academy 2.0</title>
 <style>
-:root{color-scheme:dark;--bg:#101820;--panel:#1b2935;--panel2:#233544;--red:#e44747;--muted:#a9bac8;--green:#48c78e}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f7fa;font:16px system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:26px 20px 22px;background:linear-gradient(145deg,#263c50,#101820);border-bottom:1px solid #334554}
-header small{color:#c5d4df;letter-spacing:2px;font-weight:700}h1{font-size:29px;line-height:1.05;margin:12px 0 8px}p{color:var(--muted);line-height:1.5}
-main{max-width:720px;margin:auto;padding:18px 16px 40px}.panel{background:var(--panel);border:1px solid #304352;border-radius:17px;padding:16px;margin:14px 0}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.pill{background:#3a2529;color:#ffb9b9;border-radius:30px;padding:6px 10px;font-size:12px;font-weight:700}
-.progress{height:9px;background:#334451;border-radius:10px;overflow:hidden;margin-top:10px}.bar{height:100%;background:var(--green);width:0;transition:width .2s}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}.tabs button,button{border:0;border-radius:11px;padding:11px 8px;background:var(--panel2);color:white;font-weight:650}.tabs button.active{background:var(--red)}
-button.primary{background:var(--red);width:100%;padding:14px;margin-top:10px}button:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:2px}
-h2{font-size:19px;margin:4px 0 10px}h3{font-size:16px;margin:0 0 7px}ul{padding-left:21px;color:#dce5ec;line-height:1.8}
-.lesson{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #344553}.lesson:last-child{border:0}.lesson input{width:20px;height:20px;accent-color:var(--green);margin-top:2px}
-.timer{font-size:42px;font-weight:750;text-align:center;font-variant-numeric:tabular-nums;margin:12px 0}
-select{background:#233544;color:white;border:1px solid #536777;padding:10px;border-radius:9px;width:100%;margin:7px 0}
-footer{text-align:center;color:#8295a4;font-size:12px;padding:20px}
+:root{color-scheme:dark;--bg:#0c131b;--panel:#172430;--panel2:#223543;--red:#e44747;--muted:#aab9c6;--line:#344958;--green:#55d6a0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f7fa;font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px 19px 18px;background:linear-gradient(145deg,#263e52,#0c131b);border-bottom:1px solid var(--line)}
+header small{color:#d0dce5;letter-spacing:2px;font-weight:800}h1{font-size:27px;line-height:1.05;margin:10px 0 7px}p{color:var(--muted);line-height:1.5;margin:7px 0}
+main{max-width:760px;margin:auto;padding:15px 14px 38px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin:13px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.tag{font-size:11px;font-weight:800;letter-spacing:.6px;padding:6px 9px;border-radius:20px;background:#3a2529;color:#ffc0c0}
+h2{font-size:18px;margin:3px 0 10px}h3{font-size:15px;margin:0 0 7px}
+button,select{font:inherit}button{border:0;border-radius:11px;padding:11px 13px;background:var(--panel2);color:white;font-weight:700;cursor:pointer}
+button.primary{background:var(--red)}button.active{background:var(--red)}button:disabled{opacity:.5}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:13px 0}.tabs button{font-size:13px;padding:11px 5px}
+.coach-stage{position:relative;overflow:hidden;border-radius:15px;background:radial-gradient(ellipse at 50% 65%,#304b60 0,#182b3b 42%,#0b121a 100%);min-height:320px;display:flex;align-items:center;justify-content:center}
+.coach-stage:before{content:"";position:absolute;bottom:23px;width:75%;height:26px;border-radius:50%;background:#020609;filter:blur(12px);opacity:.8}
+.coach-stage:after{content:"";position:absolute;bottom:38px;width:70%;height:1px;background:linear-gradient(90deg,transparent,#8fa8b8,transparent);opacity:.5}
+.coach-svg{width:min(82%,310px);height:300px;position:relative;z-index:1;filter:drop-shadow(0 18px 14px #0008);overflow:visible}
+.coach-svg .body{transform-origin:150px 150px;animation:breathe 3s ease-in-out infinite}
+.coach-svg .head{transform-origin:150px 77px;animation:headMove 5s ease-in-out infinite}
+.coach-svg .armL{transform-origin:112px 123px;animation:guardL 2.6s ease-in-out infinite}
+.coach-svg .armR{transform-origin:187px 123px;animation:guardR 2.6s ease-in-out infinite}
+.coach-svg .legL{transform-origin:128px 224px;animation:legL 2.6s ease-in-out infinite}
+.coach-svg .legR{transform-origin:171px 224px;animation:legR 2.6s ease-in-out infinite}
+.coach-stage.footwork .coach-svg .legL{animation:stepL .9s ease-in-out infinite alternate}
+.coach-stage.footwork .coach-svg .legR{animation:stepR .9s ease-in-out infinite alternate}
+.coach-stage.guard .coach-svg .armL{animation:guardPose .8s ease-in-out infinite alternate}
+.coach-stage.guard .coach-svg .armR{animation:guardPose2 .8s ease-in-out infinite alternate}
+.coach-stage.shadow .coach-svg .armL{animation:shadowL 1.2s ease-in-out infinite}
+.coach-stage.shadow .coach-svg .armR{animation:shadowR 1.2s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.008)}}
+@keyframes headMove{0%,100%{transform:rotate(0)}50%{transform:rotate(2deg)}}
+@keyframes guardL{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes guardR{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
+@keyframes legL{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(2deg)}}
+@keyframes legR{0%,100%{transform:rotate(1deg)}50%{transform:rotate(-2deg)}}
+@keyframes stepL{from{transform:translate(-5px,0)}to{transform:translate(5px,-5px)}}
+@keyframes stepR{from{transform:translate(5px,0)}to{transform:translate(-5px,-4px)}}
+@keyframes guardPose{from{transform:rotate(-3deg) translateY(0)}to{transform:rotate(-13deg) translateY(-9px)}}
+@keyframes guardPose2{from{transform:rotate(3deg) translateY(0)}to{transform:rotate(13deg) translateY(-9px)}}
+@keyframes shadowL{0%,100%{transform:rotate(0)}35%{transform:rotate(-35deg)}60%{transform:rotate(5deg)}}
+@keyframes shadowR{0%,100%{transform:rotate(0)}35%{transform:rotate(30deg)}60%{transform:rotate(-4deg)}}
+.coach-caption{position:absolute;left:12px;right:12px;bottom:9px;text-align:center;color:#c7d5df;font-size:11px;z-index:2}
+.mode-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.mode-buttons button{font-size:12px;padding:10px 4px}
+.coach-talk{background:#243746;border-radius:13px;padding:13px;margin-top:12px;line-height:1.5;color:#edf4f8}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.controls button{flex:1}
+.lesson{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.lesson:last-child{border:0}.lesson input{width:19px;height:19px;accent-color:var(--green);margin-top:2px}
+.progress{height:9px;background:#344653;border-radius:9px;overflow:hidden;margin-top:9px}.bar{height:100%;background:var(--green);width:0;transition:width .2s}
+.timer{font-size:39px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;margin:10px}
+textarea{width:100%;background:#223543;color:white;border:1px solid #536777;border-radius:10px;padding:11px;font:inherit}
+.small{font-size:12px;color:var(--muted)}.hidden{display:none}footer{text-align:center;color:#8295a4;font-size:11px;padding:18px}
 </style>
 </head>
 <body>
-<header><small>TRAIN SMART · STAY SAFE</small><h1>🥊 BOXING<br>ACADEMY</h1><p>Program belajar boxing mandiri · 4 minggu</p></header>
+<header><small>TRAIN SMART · STAY SAFE</small><h1>🥊 BOXING ACADEMY 2.0</h1><p>Virtual Coach · Program belajar mandiri 4 minggu</p></header>
 <main>
-<section class="panel">
- <div class="row"><h2>Progres belajar</h2><span class="pill">ORTHODOX · KANAN</span></div>
- <div class="row"><strong id="pct">0%</strong><span id="count" style="color:var(--muted)">0 dari 4 minggu selesai</span></div>
- <div class="progress"><div class="bar" id="bar"></div></div>
-</section>
-<h2>Kurikulum</h2>
-<div class="tabs" id="tabs">
- <button class="active" data-week="0">Minggu 1</button><button data-week="1">Minggu 2</button><button data-week="2">Minggu 3</button><button data-week="3">Minggu 4</button>
+<div class="tabs">
+<button class="active" data-tab="coach">Virtual Coach</button>
+<button data-tab="plan">Program</button>
+<button data-tab="progress">Progres</button>
 </div>
-<section class="panel" id="curriculum"></section>
-<section class="panel">
- <h2>Jadwal mingguan</h2>
- <ul><li>Senin — postur dan posisi dasar</li><li>Selasa — koordinasi gerak</li><li>Rabu — istirahat</li><li>Kamis — dasar pertahanan tanpa kontak</li><li>Jumat — latihan bayangan ringan</li><li>Sabtu — evaluasi dan mobilitas</li><li>Minggu — istirahat</li></ul>
+
+<section id="coach" class="tab-panel">
+ <div class="panel">
+  <div class="row"><div><h2>Coach Rex</h2><div class="small">PELATIH VIRTUAL · MODE ORTHODOX</div></div><span class="tag">3D-STYLE AVATAR</span></div>
+  <div class="coach-stage" id="stage">
+   <svg class="coach-svg" viewBox="0 0 300 310" role="img" aria-label="Ilustrasi pelatih boxing virtual mengenakan sarung tinju merah">
+    <defs>
+     <linearGradient id="skin" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#e8b58d"/><stop offset=".5" stop-color="#b97855"/><stop offset="1" stop-color="#74432f"/></linearGradient>
+     <linearGradient id="shirt" x1="0" x2="1"><stop stop-color="#3c4b5c"/><stop offset=".5" stop-color="#182431"/><stop offset="1" stop-color="#080e15"/></linearGradient>
+     <linearGradient id="glove" x1="0" x2="1"><stop stop-color="#ff7770"/><stop offset=".5" stop-color="#d92f36"/><stop offset="1" stop-color="#761b25"/></linearGradient>
+     <linearGradient id="pants" x1="0" x2="1"><stop stop-color="#293b4c"/><stop offset="1" stop-color="#080e15"/></linearGradient>
+     <radialGradient id="shine"><stop stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g class="body">
+     <g class="legL"><path d="M117 205 Q108 239 104 274 L126 280 Q140 247 145 216Z" fill="url(#pants)"/><path d="M103 269 Q91 277 90 289 Q108 296 135 290 L133 278Z" fill="#111b25"/><path d="M96 286h35" stroke="#8193a2" stroke-width="2"/></g>
+     <g class="legR"><path d="M155 211 Q164 242 174 274 L197 269 Q190 231 181 204Z" fill="url(#pants)"/><path d="M174 267 Q179 281 176 291 Q198 298 220 287 L202 268Z" fill="#111b25"/><path d="M180 287h34" stroke="#8193a2" stroke-width="2"/></g>
+     <path d="M111 111 Q150 94 190 112 L202 206 Q151 224 99 205Z" fill="url(#shirt)" stroke="#607486" stroke-width="1.5"/>
+     <path d="M128 112 Q150 127 173 112 L166 143 Q150 153 135 143Z" fill="#111923"/>
+     <path d="M143 145h15v55h-15z" fill="#273a4a" opacity=".8"/>
+     <path d="M111 202 Q150 215 197 202 L191 222 Q150 236 116 221Z" fill="#b92730"/>
+     <path d="M123 207h55" stroke="#f27a72" stroke-width="2" opacity=".8"/>
+     <g class="head">
+      <path d="M126 54 Q128 26 151 25 Q178 27 179 58 L173 91 Q164 108 148 105 Q131 99 126 77Z" fill="url(#skin)"/>
+      <path d="M125 61 Q119 31 147 20 Q178 19 184 49 L177 54 Q169 39 153 40 Q139 39 128 57Z" fill="#171b20"/>
+      <path d="M133 68q8-5 15 0M157 68q8-5 15 0" stroke="#39251f" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M146 83q7 5 13 0" stroke="#754331" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M140 94q10 8 21 0" stroke="#5d2d27" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M136 48q13-9 28-1" stroke="#0d1116" stroke-width="5" fill="none"/>
+     </g>
+     <path d="M133 98l-1 16 18 12 18-12-2-16" fill="url(#skin)"/>
+     <g class="armL"><path d="M112 121 Q91 128 88 153 L82 174 Q79 187 91 192 Q102 194 108 180 L126 148Z" fill="url(#skin)"/><path d="M82 169 Q65 166 59 180 Q52 196 67 207 Q83 218 99 203 Q111 190 99 176Z" fill="url(#glove)"/><path d="M62 183q18-10 35 3" stroke="#ffaaa0" stroke-width="4" fill="none" opacity=".6"/><path d="M77 204l22 4" stroke="#4a101a" stroke-width="4"/></g>
+     <g class="armR"><path d="M188 121 Q210 129 213 151 L219 174 Q222 188 209 193 Q197 195 192 180 L174 148Z" fill="url(#skin)"/><path d="M218 169 Q235 166 241 180 Q248 196 233 207 Q217 218 201 203 Q189 190 201 176Z" fill="url(#glove)"/><path d="M205 186q18-10 35 2" stroke="#ffaaa0" stroke-width="4" fill="none" opacity=".6"/><path d="M201 204l22 4" stroke="#4a101a" stroke-width="4"/></g>
+    </g>
+    <ellipse cx="150" cy="295" rx="74" ry="8" fill="url(#shine)" opacity=".5"/>
+   </svg>
+   <div class="coach-caption">Ilustrasi avatar animasi · demonstrasi tanpa kontak</div>
+  </div>
+  <div class="mode-buttons">
+   <button class="active" data-mode="stance">Stance</button>
+   <button data-mode="guard">Guard</button>
+   <button data-mode="footwork">Footwork</button>
+  </div>
+  <div class="mode-buttons">
+   <button data-mode="shadow">Shadow ringan</button>
+   <button id="say">▶ Dengarkan coach</button>
+   <button id="stopVoice">■ Hentikan suara</button>
+  </div>
+  <div class="coach-talk" id="coachText" aria-live="polite"><strong>Coach Rex:</strong> Halo! Kita mulai dari dasar. Berdirilah dengan nyaman, kaki kiri sedikit di depan, dan jaga keseimbangan. Jangan terburu-buru.</div>
+  <div class="controls"><button class="primary" id="nextTip">Instruksi berikutnya</button></div>
+  <p class="small">Catatan: avatar ini adalah animasi 2D bergaya 3D, bukan model 3D interaktif atau pelatih AI yang menganalisis gerakan tubuh.</p>
+ </div>
+ <div class="panel"><h2>Timer latihan</h2><div class="timer" id="timer">01:00</div><div class="controls"><button id="start" class="primary">Mulai</button><button id="pause">Jeda</button><button id="reset">Atur ulang</button></div></div>
 </section>
-<section class="panel">
- <h2>Pengatur waktu latihan</h2><p>Gunakan untuk mengatur sesi latihan ringan. Berhenti jika terasa sakit, pusing, atau tidak nyaman.</p>
- <div class="timer" id="timer">01:00</div>
- <div class="row"><button id="start">Mulai</button><button id="pause">Jeda</button><button id="reset">Atur ulang</button></div>
+
+<section id="plan" class="tab-panel hidden">
+ <div class="panel"><h2>Program 4 minggu</h2><p>Latihan bertahap dengan fokus kebugaran, koordinasi, postur, dan gerakan tanpa kontak.</p><div id="weekTabs" class="mode-buttons"><button class="active" data-week="0">Minggu 1</button><button data-week="1">Minggu 2</button><button data-week="2">Minggu 3</button></div><div class="mode-buttons"><button data-week="3">Minggu 4</button></div><div id="weekContent"></div></div>
 </section>
-<section class="panel">
- <h2>Catatan latihan</h2>
- <p>Catat hal yang ingin diperbaiki pada sesi berikutnya.</p>
- <textarea id="notes" rows="4" style="width:100%;background:#233544;color:white;border:1px solid #536777;border-radius:10px;padding:12px;font:inherit" placeholder="Contoh: perlu memperbaiki keseimbangan..."></textarea>
- <button class="primary" id="save">Simpan catatan</button><p id="saved" aria-live="polite"></p>
+
+<section id="progress" class="tab-panel hidden">
+ <div class="panel"><h2>Progres latihan</h2><div class="row"><strong id="pct">0%</strong><span id="count" class="small">0 dari 4 minggu selesai</span></div><div class="progress"><div id="bar" class="bar"></div></div></div>
+ <div class="panel"><h2>Catatan pribadi</h2><p>Tulis hal yang sudah dikuasai atau ingin dilatih kembali.</p><textarea id="notes" rows="4" placeholder="Contoh: ingin lebih stabil saat bergerak..."></textarea><button class="primary" style="width:100%;margin-top:10px" id="save">Simpan catatan</button><p id="saved" class="small" aria-live="polite"></p></div>
 </section>
-<section class="panel">
- <h2>Pengingat keselamatan</h2>
- <ul><li>Lakukan pemanasan dan pendinginan.</li><li>Latih postur dan koordinasi tanpa memukul orang atau benda keras.</li><li>Jangan melakukan sparring tanpa pelatih, perlengkapan, dan pengawasan yang sesuai.</li><li>Belajar teknik kontak bersama pelatih boxing yang kompeten.</li></ul>
-</section>
-<footer>BOXING ACADEMY · Versi 1.0 · Progres tersimpan di perangkat</footer>
+<div class="panel"><h2>Keselamatan latihan</h2><ul style="padding-left:20px;color:#dce5ec;line-height:1.7"><li>Lakukan pemanasan dan pendinginan.</li><li>Berlatih di ruang lega, dengan tempo nyaman dan tanpa kontak.</li><li>Jangan melakukan sparring atau mencoba teknik pukulan pada orang lain.</li><li>Pelajari teknik kontak langsung bersama pelatih kompeten dan pengawasan yang sesuai.</li><li>Berhenti jika terasa sakit, pusing, atau tidak nyaman.</li></ul></div>
+<footer>BOXING ACADEMY 2.0 · Progres disimpan di perangkat</footer>
 </main>
 <script>
-const weeks=[
- {title:"Fondasi boxing",desc:"Bangun postur dan keseimbangan sebelum mempelajari gerakan yang lebih kompleks.",items:["Kenali posisi orthodox: kaki kiri di depan, kanan di belakang","Latih posisi guard dengan bahu rileks dan dagu sedikit turun","Periksa keseimbangan saat berdiri","Pelajari langkah kecil tanpa menyilangkan kaki","Lakukan pemanasan dan pendinginan"]},
- {title:"Koordinasi dan kontrol",desc:"Fokus pada koordinasi gerak, ritme, dan kontrol tubuh.",items:["Latihan koordinasi tangan dan kaki tanpa kontak","Gerakkan kaki perlahan sambil menjaga postur","Latihan ritme dan pengaturan napas","Latihan bayangan ringan tanpa tenaga maksimal","Evaluasi postur melalui rekaman video"]},
- {title:"Dasar pertahanan",desc:"Kenali posisi perlindungan dan kesadaran jarak. Pelajari teknik kontak dengan pelatih.",items:["Pertahankan posisi guard yang nyaman","Latih kesadaran ruang dan jarak tanpa pasangan","Latih keseimbangan saat berpindah posisi","Pelajari prinsip menghindar melalui demonstrasi pelatih","Evaluasi posisi tubuh dan kontrol gerak"]},
- {title:"Integrasi dan evaluasi",desc:"Gabungkan postur, koordinasi, dan kontrol gerak dalam latihan ringan.",items:["Lakukan pemanasan menyeluruh","Latihan bayangan dengan tempo nyaman","Gabungkan perpindahan kaki dan kontrol postur","Rekam latihan untuk mengevaluasi keseimbangan","Tinjau progres dan tentukan materi yang perlu diulang"]}
+const tips=[
+ {mode:"stance",title:"Posisi dasar",text:"Berdirilah dengan kaki kiri sedikit di depan dan kaki kanan di belakang. Lutut rileks. Atur jarak kaki agar seimbang dan nyaman. Jangan kaku."},
+ {mode:"guard",title:"Posisi perlindungan",text:"Angkat kedua sarung tangan secara nyaman di depan pipi, siku dekat tubuh, dan bahu rileks. Jangan menahan napas."},
+ {mode:"footwork",title:"Gerak kaki",text:"Bergeraklah dengan langkah kecil. Kaki yang paling dekat arah gerak memulai langkah, lalu kaki lainnya mengikuti. Jangan menyilangkan kaki."},
+ {mode:"shadow",title:"Latihan bayangan ringan",text:"Lakukan gerakan bayangan perlahan tanpa sasaran dan tanpa tenaga maksimal. Fokus pada postur, koordinasi, dan keseimbangan."}
 ];
-let completed=JSON.parse(localStorage.getItem("boxingDone")||"[false,false,false,false]");
-let current=0;
-function render(){const w=weeks[current];document.getElementById("curriculum").innerHTML=`<h2>${w.title}</h2><p>${w.desc}</p>`+w.items.map((x,i)=>`<label class="lesson"><input type="checkbox" data-item="${i}"><span>${x}</span></label>`).join("")+`<label class="lesson"><input type="checkbox" id="weekDone" ${completed[current]?"checked":""}><strong>Tandai minggu ini selesai</strong></label>`;
-document.querySelectorAll("[data-item]").forEach((el,i)=>el.checked=JSON.parse(localStorage.getItem("boxingItems"+current)||"[]")[i]||false);
-document.querySelectorAll("[data-item]").forEach(el=>el.addEventListener("change",()=>{let a=[...document.querySelectorAll("[data-item]")].map(x=>x.checked);localStorage.setItem("boxingItems"+current,JSON.stringify(a))}));
-document.getElementById("weekDone").addEventListener("change",e=>{completed[current]=e.target.checked;localStorage.setItem("boxingDone",JSON.stringify(completed));update()});}
-function update(){let n=completed.filter(Boolean).length,p=n*25;document.getElementById("pct").textContent=p+"%";document.getElementById("count").textContent=n+" dari 4 minggu selesai";document.getElementById("bar").style.width=p+"%"}
-document.querySelectorAll("[data-week]").forEach(b=>b.addEventListener("click",()=>{current=+b.dataset.week;document.querySelectorAll("[data-week]").forEach(x=>x.classList.toggle("active",x===b));render()}));
-render();update();
-const notes=document.getElementById("notes");notes.value=localStorage.getItem("boxingNotes")||"";document.getElementById("save").onclick=()=>{localStorage.setItem("boxingNotes",notes.value);document.getElementById("saved").textContent="Catatan tersimpan."};
-let seconds=60,interval=null;function show(){document.getElementById("timer").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")}
-document.getElementById("start").onclick=()=>{if(!interval)interval=setInterval(()=>{if(seconds>0){seconds--;show()}else{clearInterval(interval);interval=null}},1000)};
-document.getElementById("pause").onclick=()=>{clearInterval(interval);interval=null};document.getElementById("reset").onclick=()=>{clearInterval(interval);interval=null;seconds=60;show()};
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js"));
+let tipIndex=0;
+function setTip(i){tipIndex=i%tips.length;const t=tips[tipIndex];document.getElementById("stage").className="coach-stage "+t.mode;document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===t.mode));document.getElementById("coachText").innerHTML="<strong>Coach Rex · "+t.title+":</strong> "+t.text}
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{let i=tips.findIndex(t=>t.mode===b.dataset.mode);setTip(i);speak(tips[i].text)}));
+document.getElementById("nextTip").onclick=()=>{setTip(tipIndex+1);speak(tips[tipIndex].text)};
+function speak(text){if(!("speechSynthesis" in window)){alert("Fitur suara belum didukung browser ini.");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang="id-ID";u.rate=.9;u.pitch=1;let voices=speechSynthesis.getVoices();let v=voices.find(x=>x.lang.toLowerCase().startsWith("id"));if(v)u.voice=v;speechSynthesis.speak(u)}
+document.getElementById("say").onclick=()=>speak(tips[tipIndex].text);
+document.getElementById("stopVoice").onclick=()=>{if("speechSynthesis"in window)speechSynthesis.cancel()};
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".tab-panel").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.tab))});
+const weeks=[
+ {title:"Fondasi dan postur",desc:"Mengenali posisi tubuh dan keseimbangan.",items:["Pemanasan ringan 5 menit","Mengenali posisi orthodox dengan nyaman","Latihan guard tanpa ketegangan","Langkah kecil maju dan mundur","Pendinginan dan evaluasi"]},
+ {title:"Koordinasi",desc:"Meningkatkan ritme, koordinasi, dan kontrol gerak.",items:["Pemanasan dan mobilitas","Koordinasi tangan-kaki tanpa kontak","Latihan langkah kecil ke samping","Latihan bayangan perlahan","Pendinginan"]},
+ {title:"Pertahanan dan kesadaran ruang",desc:"Mengenali ruang gerak dan menjaga postur.",items:["Pemanasan","Mempertahankan posisi guard yang nyaman","Latihan keseimbangan dan perpindahan posisi","Mempelajari prinsip keselamatan bersama pelatih","Pendinginan"]},
+ {title:"Integrasi dan evaluasi",desc:"Menggabungkan postur, koordinasi, dan gerakan aman.",items:["Pemanasan menyeluruh","Rangkaian stance dan guard","Latihan footwork ringan","Shadow boxing ringan tanpa kontak","Evaluasi dan pendinginan"]}
+];
+let done=JSON.parse(localStorage.getItem("boxingDoneV2")||"[false,false,false,false]"),week=0;
+function renderWeek(){let w=weeks[week],saved=JSON.parse(localStorage.getItem("boxingWeek"+week)||"[]");document.getElementById("weekContent").innerHTML="<h3 style='margin-top:16px'>"+w.title+"</h3><p>"+w.desc+"</p>"+w.items.map((x,i)=>"<label class='lesson'><input type='checkbox' data-task='"+i+"' "+(saved[i]?"checked":"")+"><span>"+x+"</span></label>").join("")+"<label class='lesson'><input type='checkbox' id='weekDone' "+(done[week]?"checked":"")+"><strong>Tandai minggu selesai</strong></label>";document.querySelectorAll("[data-task]").forEach(el=>el.onchange=()=>{let a=[...document.querySelectorAll("[data-task]")].map(x=>x.checked);localStorage.setItem("boxingWeek"+week,JSON.stringify(a))});document.getElementById("weekDone").onchange=e=>{done[week]=e.target.checked;localStorage.setItem("boxingDoneV2",JSON.stringify(done));updateProgress()}}
+document.querySelectorAll("[data-week]").forEach(b=>b.onclick=()=>{week=+b.dataset.week;document.querySelectorAll("[data-week]").forEach(x=>x.classList.toggle("active",x===b));renderWeek()});
+function updateProgress(){let n=done.filter(Boolean).length;document.getElementById("pct").textContent=(n*25)+"%";document.getElementById("count").textContent=n+" dari 4 minggu selesai";document.getElementById("bar").style.width=(n*25)+"%"}
+renderWeek();updateProgress();
+let sec=60,interval=null;function showTimer(){document.getElementById("timer").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0")}
+document.getElementById("start").onclick=()=>{if(!interval)interval=setInterval(()=>{if(sec>0){sec--;showTimer()}else{clearInterval(interval);interval=null;speak("Waktu selesai. Istirahat dan minum air.")}},1000)};
+document.getElementById("pause").onclick=()=>{clearInterval(interval);interval=null};document.getElementById("reset").onclick=()=>{clearInterval(interval);interval=null;sec=60;showTimer()};
+let notes=document.getElementById("notes");notes.value=localStorage.getItem("boxingNotesV2")||"";document.getElementById("save").onclick=()=>{localStorage.setItem("boxingNotesV2",notes.value);document.getElementById("saved").textContent="Catatan tersimpan di perangkat."};
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js"));
 </script>
 </body></html>

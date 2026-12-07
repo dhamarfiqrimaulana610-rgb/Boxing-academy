@@ -1,11 +1,11 @@
 {
-  "name": "Boxing Academy",
-  "short_name": "Boxing",
+  "name": "Boxing Academy 2.0",
+  "short_name": "Boxing Coach",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#101820",
-  "theme_color": "#101820",
-  "description": "Panduan belajar boxing mandiri selama empat minggu.",
+  "background_color": "#0c131b",
+  "theme_color": "#0c131b",
+  "description": "Aplikasi belajar boxing dengan virtual coach, instruksi suara, dan animasi.",
   "icons": [
     {
       "src": "icon.svg",
