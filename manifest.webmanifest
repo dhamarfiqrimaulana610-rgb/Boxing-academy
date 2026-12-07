@@ -1,0 +1,17 @@
+{
+  "name": "Boxing Academy",
+  "short_name": "Boxing",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#101820",
+  "theme_color": "#101820",
+  "description": "Panduan belajar boxing mandiri selama empat minggu.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
